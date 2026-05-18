@@ -1,11 +1,10 @@
-const http = require("http");
-
-const server = http.createServer((req, res) => {
-  console.log("Request received");
-  res.writeHead(200, { "Content-Type": "text/plain" });
-  res.end("OK FROM NODE");
+const app = require('./app');
+require('dotenv').config();
+ 
+const PORT = process.env.PORT || 5000;
+ 
+app.listen(PORT, () => {
+  console.log(`✅ Server running on port ${PORT}`);
+  console.log(`📡 API available at http://localhost:${PORT}/api/employees`);
 });
-
-server.listen(5050, () => {
-  console.log("Test server running on port 5050");
-});
+ 
